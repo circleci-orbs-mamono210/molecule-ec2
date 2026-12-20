@@ -31,10 +31,10 @@ jobs:
             mv tasks ..
       - molecule-ec2/execute:
           ansible-user: "ec2-user"
-          aws-ami-id: "ami-010d54624dc38d3c7" # CentOS Stream 9 x86_64 ap-northeast-1
+          aws-ami-id: "ami-010d54624dc38d3c7"  # CentOS Stream 9 x86_64 ap-northeast-1
           aws-instance-type: "t2.medium"
           aws-resource-name: "circleci-orbs-molecule-ec2-ami-id-test"
-          aws-vpc-subnet-id: "subnet-022a704b3061b8b39" # 環境変数やcontextでは値を渡せない
+          aws-vpc-subnet-id: "subnet-022a704b3061b8b39"  # 環境変数やcontextでは値を渡せない
           circleci-timeout: "15m"
   playbook-test:
     machine:
@@ -67,10 +67,10 @@ jobs:
       - molecule-ec2/execute:
           ansible-user: "ec2-user"
           aws-ami-name: "centos-stream9-1*"
-          aws-ami-owner-id: "808683561341" # 環境変数やcontextでは値を渡せない
+          aws-ami-owner-id: "808683561341"  # 環境変数やcontextでは値を渡せない
           aws-instance-type: "t2.medium"
           aws-resource-name: "circleci-orbs-molecule-ec2-playbook-test"
-          aws-vpc-subnet-id: "subnet-022a704b3061b8b39" # 環境変数やcontextでは値を渡せない
+          aws-vpc-subnet-id: "subnet-022a704b3061b8b39"  # 環境変数やcontextでは値を渡せない
           circleci-timeout: "15m"
       - store_artifacts:
           path: molecule/default/files/screenshot.png
@@ -110,10 +110,10 @@ jobs:
       - molecule-ec2/execute:
           ansible-user: "ec2-user"
           aws-ami-name: "centos-stream9-1*"
-          aws-ami-owner-id: "808683561341" # 環境変数やcontextでは値を渡せない
+          aws-ami-owner-id: "808683561341"  # 環境変数やcontextでは値を渡せない
           aws-instance-type: "t2.medium"
           aws-resource-name: "circleci-orbs-molecule-ec2-resouce-class-test"
-          aws-vpc-subnet-id: "subnet-022a704b3061b8b39" # 環境変数やcontextでは値を渡せない
+          aws-vpc-subnet-id: "subnet-022a704b3061b8b39"  # 環境変数やcontextでは値を渡せない
           circleci-timeout: "15m"
       - store_artifacts:
           path: molecule/default/files/screenshot.png
@@ -144,7 +144,7 @@ workflows:
             - orb-tools/pack
             - playbook-test
             - resource-class-test
-          context: <publishing-context>
+          context: CIRCLECI_ORBS
           filters:
             branches:
               ignore: /.*/
